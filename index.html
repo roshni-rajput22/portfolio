@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Netra Shah | AI & Data Science Student & UI/UX Designer</title>
+    <!-- Google Fonts & Simple Icons (Font Awesome) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f9fafc;
+            color: #1e293b;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.5rem;
+        }
+
+        /* Glassmorphism / cards */
+        .card {
+            background: white;
+            border-radius: 2rem;
+            padding: 1.8rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.02), 0 2px 6px rgba(0,0,0,0.05);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            height: 100%;
+            border: 1px solid rgba(226, 232, 240, 0.6);
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.1);
+            border-color: #cbd5e1;
+        }
+
+        /* Buttons & links */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #1e293b;
+            color: white;
+            padding: 0.7rem 1.6rem;
+            border-radius: 3rem;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #1e293b;
+            color: #1e293b;
+        }
+
+        .btn-outline:hover {
+            background: #1e293b;
+            color: white;
+        }
+
+        .btn:hover {
+            background: #0f172a;
+            transform: scale(0.98);
+        }
+
+        /* Header / Hero */
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%);
+            border-radius: 2.5rem;
+            padding: 2rem;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.02);
+        }
+
+        .hero-content h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #1e293b, #3b82f6);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-tag {
+            font-size: 1.2rem;
+            color: #3b82f6;
+            font-weight: 500;
+            margin: 0.5rem 0 1rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1.2rem 0;
+            font-size: 0.9rem;
+            color: #334155;
+        }
+
+        .contact-info i {
+            width: 1.6rem;
+            color: #3b82f6;
+        }
+
+        .quote {
+            font-style: italic;
+            border-left: 4px solid #3b82f6;
+            padding-left: 1rem;
+            color: #475569;
+            margin: 1rem 0;
+        }
+
+        /* grid layouts */
+        .grid-2, .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.8rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 2rem 0 1.2rem 0;
+            display: inline-block;
+            border-bottom: 4px solid #3b82f6;
+            padding-bottom: 0.3rem;
+        }
+
+        .skill-badge {
+            display: inline-block;
+            background: #eef2ff;
+            padding: 0.4rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin: 0.3rem 0.3rem 0 0;
+            color: #1e40af;
+        }
+
+        .project-link {
+            margin-top: 1.2rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            color: #3b82f6;
+            text-decoration: none;
+        }
+
+        .strength-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 1rem;
+        }
+
+        .strength-item {
+            background: #f8fafc;
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.85rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem 0;
+            border-top: 1px solid #e2e8f0;
+            margin-top: 2rem;
+            color: #64748b;
+        }
+
+        /* responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding: 1.5rem;
+            }
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            .contact-info {
+                justify-content: center;
+            }
+            .quote {
+                text-align: left;
+            }
+            .section-title {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .card {
+                padding: 1.2rem;
+            }
+            .btn {
+                padding: 0.5rem 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- Hero Section with profile summary -->
+    <div class="hero">
+        <div class="hero-content">
+            <h1>Netra Shah</h1>
+            <div class="hero-tag">AI & Data Science Student | UI/UX Designer</div>
+            <div class="contact-info">
+                <span><i class="fas fa-map-marker-alt"></i> Ahmedabad, Gujarat, India</span>
+                <span><i class="fas fa-phone-alt"></i> +91-9429954363</span>
+                <span><i class="fas fa-envelope"></i> netrashah1824@gmail.com</span>
+            </div>
+            <div class="quote">
+                <i class="fas fa-lightbulb" style="color:#3b82f6; margin-right:6px;"></i> 
+                "Exploring AI, Data Analytics, and Human-Centered Design"
+            </div>
+            <a href="#contact" class="btn"><i class="fas fa-paper-plane"></i> Get in touch</a>
+        </div>
+        <div style="min-width: 140px; text-align: center;">
+            <div style="background: linear-gradient(145deg, #e0e7ff, #ffffff); border-radius: 50%; width: 130px; height: 130px; display: flex; align-items: center; justify-content: center; margin: 0 auto; box-shadow: 0 10px 20px rgba(0,0,0,0.05);">
+                <i class="fas fa-user-astronaut" style="font-size: 4rem; color:#3b82f6;"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile / About Me -->
+    <div class="card" style="margin-bottom: 1.5rem;">
+        <h2 style="display: flex; align-items: center; gap: 0.5rem;"><i class="fas fa-user-circle" style="color:#3b82f6;"></i> Profile</h2>
+        <p style="margin-top: 1rem; font-size: 1rem;">Curious and analytical B.Sc. Artificial Intelligence & Data Science student with a strong interest in how people search, learn, and interact with information. Combines UI/UX design skills with problem-solving and research thinking to create intuitive digital experiences. Actively exploring AI tools and knowledge systems, with a focus on improving user workflows and information access.</p>
+    </div>
+
+    <!-- Education + Skills grid -->
+    <div class="grid-2">
+        <!-- Education Card -->
+        <div class="card">
+            <h3><i class="fas fa-graduation-cap" style="color:#3b82f6; margin-right: 8px;"></i> Education</h3>
+            <div style="margin-top: 1rem;">
+                <p><strong>🎓 B.Sc. Artificial Intelligence & Data Science</strong><br>KN University, Ahmedabad – 4th Semester (pursuing)</p>
+                <p style="margin-top: 0.8rem;"><strong>📚 Class XII (Commerce)</strong><br>St. Mary’s School – 74%</p>
+                <p style="margin-top: 0.8rem;"><strong>📖 Class X</strong><br>St. Mary’s School – 81%</p>
+            </div>
+        </div>
+        <!-- Skills Card (grouped) -->
+        <div class="card">
+            <h3><i class="fas fa-code" style="color:#3b82f6; margin-right: 8px;"></i> Skills & Expertise</h3>
+            <div style="margin-top: 1rem;">
+                <p><strong>🤖 AI & Technical</strong></p>
+                <div>
+                    <span class="skill-badge">Basic Python</span>
+                    <span class="skill-badge">Data Analysis</span>
+                    <span class="skill-badge">AI/ML Concepts</span>
+                </div>
+                <p style="margin-top: 1rem;"><strong>🎨 Design & Product</strong></p>
+                <div>
+                    <span class="skill-badge">UI/UX Design (Wireframing, Prototyping)</span>
+                    <span class="skill-badge">Figma (Components, Design Systems)</span>
+                    <span class="skill-badge">User Research</span>
+                </div>
+                <p style="margin-top: 1rem;"><strong>⚡ Core Strengths</strong></p>
+                <div>
+                    <span class="skill-badge">Problem Solving</span>
+                    <span class="skill-badge">Analytical Thinking</span>
+                    <span class="skill-badge">Attention to Detail</span>
+                    <span class="skill-badge">Fast Learning</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Projects section (highlight UI/UX and Figma) -->
+    <h2 class="section-title"><i class="fas fa-folder-open"></i> Featured Projects</h2>
+    <div class="grid-2">
+        <div class="card">
+            <i class="fas fa-pen-ruler" style="font-size: 2rem; color:#3b82f6; margin-bottom: 0.5rem; display: inline-block;"></i>
+            <h3>UI/UX Portfolio (Figma)</h3>
+            <p>Designed end-to-end interfaces for job board and productivity applications. Created wireframes, prototypes, and structured user flows focused on usability and intuitive navigation. Iterated designs based on feedback and problem-solving approach.</p>
+            <a href="https://www.figma.com/design/7uvcjJ7uWpdyzQHQ9mfWw0/UIUX-DESIGN-MASTER-FILE" target="_blank" class="project-link">View on Figma <i class="fas fa-external-link-alt"></i></a>
+        </div>
+        <div class="card">
+            <i class="fas fa-magnifying-glass-chart" style="font-size: 2rem; color:#3b82f6; margin-bottom: 0.5rem;"></i>
+            <h3>AI Exploration & Research</h3>
+            <p>Exploring AI tools such as ChatGPT and Perplexity for research and productivity. Interested in improving how users search, understand, and interact with information — bridging AI capabilities with human-centered design.</p>
+            <div class="strength-list">
+                <span class="strength-item"><i class="fas fa-brain"></i> HCI curiosity</span>
+                <span class="strength-item"><i class="fas fa-chalkboard-user"></i> Knowledge systems</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Strengths & Interests + Languages combined in 2-col -->
+    <div class="grid-2">
+        <div class="card">
+            <h3><i class="fas fa-star-of-life"></i> Strengths & Attributes</h3>
+            <div class="strength-list">
+                <span class="strength-item">💬 Good Communication</span>
+                <span class="strength-item">📖 Strong Reading & Analytical Ability</span>
+                <span class="strength-item">✈️ Willing to Travel for Field Research</span>
+                <span class="strength-item">⚡ Quick Learner & Team Player</span>
+                <span class="strength-item">🧠 Curiosity & Fast Learning</span>
+            </div>
+        </div>
+        <div class="card">
+            <h3><i class="fas fa-language"></i> Languages & Interests</h3>
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem;">
+                <span><i class="fas fa-flag-usa"></i> English</span>
+                <span><i class="fas fa-flag-checkered"></i> Hindi</span>
+                <span><i class="fas fa-map-pin"></i> Gujarati</span>
+            </div>
+            <p><strong>🔍 Exploration & Interests</strong></p>
+            <p>Exploring AI tools (ChatGPT, Perplexity) for productivity. Deeply curious about human-computer interaction, knowledge systems, and how design + AI can build better user experiences.</p>
+        </div>
+    </div>
+
+    <!-- Get in Touch + extra contact -->
+    <div id="contact" class="card" style="text-align: center; background: linear-gradient(120deg, #f0f9ff, #ffffff);">
+        <h2><i class="fas fa-paper-plane"></i> Let’s Connect</h2>
+        <p style="margin: 1rem 0;">Feel free to reach out for internships, collaboration, or design discussions.</p>
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 1.2rem; margin-top: 1rem;">
+            <a href="tel:+919429954363" class="btn btn-outline"><i class="fas fa-phone-alt"></i> Call</a>
+            <a href="mailto:netrashah1824@gmail.com" class="btn btn-outline"><i class="fas fa-envelope"></i> Email</a>
+            <a href="https://www.figma.com/design/7uvcjJ7uWpdyzQHQ9mfWw0/UIUX-DESIGN-MASTER-FILE" target="_blank" class="btn btn-outline"><i class="fab fa-figma"></i> Figma Portfolio</a>
+        </div>
+        <div style="margin-top: 1.5rem; font-size: 0.85rem;">
+            <i class="fas fa-map-marker-alt"></i> Ahmedabad, Gujarat, India
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2025 Netra Shah — Designed with <i class="fas fa-heart" style="color:#ef4444;"></i> for clarity & responsiveness.</p>
+    </footer>
+</div>
+</body>
+</html>
